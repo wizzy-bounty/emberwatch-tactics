@@ -112,7 +112,12 @@ export function forecast(state, attacker, defender) {
   if (attacker.type === 'scout' && tileAt(state, attacker.x, attacker.y) === 'o') {
     dmg += 2; notes.push('scout strikes from cover +2 dmg');
   }
-  return { hit: Math.max(5, Math.min(100, hit)), dmg: Math.max(1, dmg), notes };
+  // Flanking: an ally already pressed against the defender splits its guard,
+  // so positioning a second unit beside the target pays off for both sides.
+  const flanked = state.units.some(u =>
+    u.alive && u.side === attacker.side && u.id !== attacker.id && dist(u, defender) === 1);
+  if (flanked) { hit += 15; dmg += 2; notes.push('flanked by ally +15 hit, +2 dmg'); }
+  return { hit: Math.max(5, Math.min(100, hit)), dmg: Math.max(1, dmg), notes, flanked };
 }
 
 export function applyAttack(state, attacker, defender, rng = Math.random) {

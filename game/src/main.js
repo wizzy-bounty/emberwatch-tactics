@@ -62,7 +62,7 @@ function afterAction() {
 }
 
 function doAttack(attacker, defender) {
-  const { events } = applyAttack(state, attacker, defender);
+  const { events, forecast: f } = applyAttack(state, attacker, defender);
   for (const e of events) {
     addFloater(e.unit.x, e.unit.y, e.text,
       e.kind === 'miss' ? '#9db8c6' : attacker.side === 'player' ? '#ffd166' : '#ff5d73');
@@ -74,8 +74,8 @@ function doAttack(attacker, defender) {
     log(UNIT_TYPES[attacker.type].name + ' missed — ' + main.text.split('— ')[1] + '.');
   } else {
     sfx.hit();
-    log(UNIT_TYPES[attacker.type].name + ' hits ' + UNIT_TYPES[defender.type].name +
-      ' for ' + main.amount + '.');
+    log(UNIT_TYPES[attacker.type].name + (f.flanked ? ' flanks ' : ' hits ') +
+      UNIT_TYPES[defender.type].name + ' for ' + main.amount + '.');
   }
   view.hoverTarget = null; view.forecast = null;
 }

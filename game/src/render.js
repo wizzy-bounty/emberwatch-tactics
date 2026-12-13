@@ -362,6 +362,7 @@ function drawOverlay(ctx, state, view) {
       '· Red ⚔ tiles are attacks. Hover to preview hit % and damage.',
       '· Lantern light: +10 hit for you, -2 damage from wraiths.',
       '· Low rocks give cover. Fog and darkness hide wraiths.',
+      '· Flank: an ally beside the target grants +15 hit, +2 damage.',
       '· A Keeper who Waits beside a lantern relights it.',
       '· Keys: arrows + Enter, Tab next keeper, E end turn, Esc cancel.',
       '',
